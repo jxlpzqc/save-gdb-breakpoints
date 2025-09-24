@@ -73,9 +73,6 @@ export function genGDBFileContent() {
 }
 
 function generateLineBreakpointCommand(path: string, line: number, condition?: string, logMessage?: string): string {
-    // TODO: same file name in different folder
-    const paths = path.split(/(\\|\/)/)
-    path = paths[paths.length - 1];
     return generateGDBCommand(`${path}:${line}`, condition, logMessage);
 }
 
